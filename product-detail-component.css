@@ -1,0 +1,422 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background-color: #f8fafc;
+    padding: 40px 20px;
+}
+
+/* Product Detail Component */
+.product-detail {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 60px;
+    overflow: hidden;
+}
+
+.product-detail-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+}
+
+/* Left Column: Product Image */
+.product-image-column {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image-placeholder {
+    width: 100%;
+    max-width: 400px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Device Mockup */
+.device-mockup {
+    width: 280px;
+    height: 200px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.device-mockup.mobile {
+    width: 120px;
+    height: 240px;
+    border-radius: 25px;
+    padding: 15px;
+}
+
+.device-screen {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.device-mockup.mobile .device-screen {
+    border-radius: 15px;
+}
+
+.mockup-content {
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.device-mockup.mobile .mockup-content {
+    padding: 15px;
+    gap: 10px;
+}
+
+.mockup-header {
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+}
+
+.mockup-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mockup-line {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+}
+
+.mockup-line.short {
+    width: 60%;
+}
+
+.mockup-footer {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    width: 40%;
+}
+
+/* Right Column: Product Information */
+.product-info-column {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.product-description {
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 500px;
+}
+
+/* Key Features */
+.key-features {
+    margin-bottom: 40px;
+}
+
+.features-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 20px;
+}
+
+.features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.checkmark-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background: #10b981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-top: 2px;
+}
+
+.checkmark-icon svg {
+    width: 12px;
+    height: 12px;
+}
+
+.feature-text {
+    font-size: 15px;
+    color: #4a4a4a;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* Learn More Button */
+.learn-more-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    align-self: flex-start;
+    position: relative;
+    overflow: hidden;
+}
+
+.learn-more-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.learn-more-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.learn-more-btn:hover::before {
+    left: 100%;
+}
+
+.learn-more-btn:active {
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 16px;
+    }
+    
+    .product-detail-container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    
+    .product-image-column {
+        padding: 40px 20px;
+        order: 2;
+    }
+    
+    .product-info-column {
+        padding: 40px 20px;
+        order: 1;
+    }
+    
+    .product-image-placeholder {
+        height: 250px;
+    }
+    
+    .device-mockup {
+        width: 200px;
+        height: 150px;
+    }
+    
+    .device-mockup.mobile {
+        width: 100px;
+        height: 180px;
+    }
+    
+    .product-title {
+        font-size: 1.75rem;
+    }
+    
+    .product-description {
+        font-size: 15px;
+    }
+    
+    .features-title {
+        font-size: 16px;
+    }
+    
+    .feature-text {
+        font-size: 14px;
+    }
+    
+    .learn-more-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-image-column {
+        padding: 30px 16px;
+    }
+    
+    .product-info-column {
+        padding: 30px 16px;
+    }
+    
+    .product-image-placeholder {
+        height: 200px;
+    }
+    
+    .device-mockup {
+        width: 160px;
+        height: 120px;
+    }
+    
+    .device-mockup.mobile {
+        width: 80px;
+        height: 140px;
+    }
+    
+    .product-title {
+        font-size: 1.5rem;
+    }
+    
+    .product-description {
+        font-size: 14px;
+    }
+    
+    .features-list {
+        gap: 12px;
+    }
+    
+    .feature-item {
+        gap: 10px;
+    }
+    
+    .checkmark-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .checkmark-icon svg {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .learn-more-btn {
+        padding: 14px 24px;
+        font-size: 15px;
+    }
+}
+
+/* Animation for component load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-detail {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Focus states for accessibility */
+.learn-more-btn:focus {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* Hover effects for interactive elements */
+.feature-item:hover .checkmark-icon {
+    background: #059669;
+    transform: scale(1.1);
+}
+
+.feature-item:hover .feature-text {
+    color: #1a1a1a;
+}
+
+/* Utility classes for easy customization */
+.product-detail.alt-layout .product-detail-container {
+    grid-template-columns: 1fr 1fr;
+}
+
+.product-detail.alt-layout .product-image-column {
+    order: 2;
+}
+
+.product-detail.alt-layout .product-info-column {
+    order: 1;
+}
+
+/* Dark theme variant */
+.product-detail.dark {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+.product-detail.dark .product-title {
+    color: #ffffff;
+}
+
+.product-detail.dark .product-description {
+    color: #9ca3af;
+}
+
+.product-detail.dark .features-title {
+    color: #e5e7eb;
+}
+
+.product-detail.dark .feature-text {
+    color: #d1d5db;
+}
+
+.product-detail.dark .product-image-column {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+}
